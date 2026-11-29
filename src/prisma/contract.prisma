@@ -1,0 +1,50 @@
+// use prisma-8
+model User {
+  id        ObjectId @id @map("_id")
+  email     String   @unique
+  firstName String
+  lastName  String
+  address   Address
+
+  createdAt DateTime
+  updateAt  DateTime
+
+  @@map("users")
+}
+
+type Address {
+  line1      String
+  city       String
+  postalCode String
+  country    String
+}
+
+model Product {
+  id          ObjectId @id @map("_id")
+  name        String
+  description String
+  priceCents  Int
+  currency    Currency
+  category    Category
+  stock       Int
+  imageUrls   String[]
+  isActive    Boolean
+  createdAt   DateTime
+  updateAt    DateTime
+
+  @@map("products")
+}
+
+enum Currency {
+  EURO
+  GBP
+  TRY
+}
+
+enum Category {
+  ELECTRONICS
+  CLOTHINGS
+  HOME
+  SPORTS
+  OTHER
+}
