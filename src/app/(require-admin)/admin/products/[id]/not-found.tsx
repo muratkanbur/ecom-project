@@ -11,7 +11,11 @@ export default function ProductNotFound() {
       <p className="text-sm text-muted-foreground">
         The product you are looking for does not exist or was removed.
       </p>
-      <Button render={<Link href="/admin/products" />} variant="outline">
+      <Button
+        render={<Link href="/admin/products" />}
+        nativeButton={false}
+        variant="outline"
+      >
         Back to products
       </Button>
     </main>

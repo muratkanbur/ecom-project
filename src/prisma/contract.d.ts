@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'6f0f0f4f0b68928f5c429030f001c89a6a14fa68755b31d53ea1db24a3ee163c'>;
+  StorageHashBase<'e03ad24f2780972b85484d01fff51e2e12144fa1e4d53fe9b4996606a4c489c3'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
@@ -51,8 +51,8 @@ type FieldTypeOverrides = {
           readonly input: 'ELECTRONICS' | 'CLOTHINGS' | 'HOME' | 'SPORTS' | 'OTHER';
         };
         readonly currency: {
-          readonly output: 'EURO' | 'GBP' | 'TRY';
-          readonly input: 'EURO' | 'GBP' | 'TRY';
+          readonly output: 'EUR' | 'GBP' | 'TRY';
+          readonly input: 'EUR' | 'GBP' | 'TRY';
         };
       };
     };
@@ -140,7 +140,7 @@ type ContractBase = Omit<
                     readonly createdAt: { readonly bsonType: 'date' };
                     readonly currency: {
                       readonly bsonType: 'string';
-                      readonly enum: readonly ['EURO', 'GBP', 'TRY'];
+                      readonly enum: readonly ['EUR', 'GBP', 'TRY'];
                     };
                     readonly description: { readonly bsonType: 'string' };
                     readonly imageUrls: {
@@ -395,7 +395,7 @@ type ContractBase = Omit<
           readonly Currency: {
             readonly codecId: 'mongo/string@1';
             readonly members: readonly [
-              { readonly name: 'EURO'; readonly value: 'EURO' },
+              { readonly name: 'EUR'; readonly value: 'EUR' },
               { readonly name: 'GBP'; readonly value: 'GBP' },
               { readonly name: 'TRY'; readonly value: 'TRY' },
             ];
@@ -410,7 +410,7 @@ type ContractBase = Omit<
             { readonly name: 'OTHER'; readonly value: 'OTHER' },
           ];
           readonly Currency: readonly [
-            { readonly name: 'EURO'; readonly value: 'EURO' },
+            { readonly name: 'EUR'; readonly value: 'EUR' },
             { readonly name: 'GBP'; readonly value: 'GBP' },
             { readonly name: 'TRY'; readonly value: 'TRY' },
           ];

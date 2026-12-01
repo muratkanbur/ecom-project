@@ -1,15 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getProductById } from "@/lib/products";
+
+import { DeleteProductForm } from "./delete-product-form";
 
 type DeleteProductPageProps = {
   params: Promise<{ id: string }>;
@@ -37,18 +31,12 @@ export default async function DeleteProductPage({
       <Card className="border-destructive/30">
         <CardHeader>
           <CardTitle>Confirm deletion</CardTitle>
-          <CardDescription>
-            This is a placeholder page. Product deletion will be implemented in
-            a later lesson.
-          </CardDescription>
         </CardHeader>
-        <CardContent className="flex gap-3">
-          <Button variant="destructive" disabled>
-            Delete product
-          </Button>
-          <Button render={<Link href="/admin/products" />} variant="outline">
-            Cancel
-          </Button>
+        <CardContent>
+          <DeleteProductForm
+            productId={product.id}
+            productName={product.name}
+          />
         </CardContent>
       </Card>
     </main>

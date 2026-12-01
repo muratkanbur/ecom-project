@@ -1,15 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { getProductById } from "@/lib/products";
+
+import { EditProductForm } from "./edit-form";
 
 type EditProductPageProps = {
   params: Promise<{ id: string }>;
@@ -33,20 +26,7 @@ export default async function EditProductPage({
         </h1>
         <p className="text-sm text-muted-foreground">{product.name}</p>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming soon</CardTitle>
-          <CardDescription>
-            The edit form will be implemented in a later lesson.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button render={<Link href="/admin/products" />} variant="outline">
-            Back to products
-          </Button>
-        </CardContent>
-      </Card>
+      <EditProductForm product={product} />
     </main>
   );
 }

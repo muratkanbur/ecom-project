@@ -76,7 +76,7 @@ export default function AdminProductsPage() {
             Manage catalog items, pricing, and availability.
           </p>
         </div>
-        <Button render={<Link href="/admin/products/new" />}>
+        <Button render={<Link href="/admin/products/new" />} nativeButton={false}>
           Create product
         </Button>{" "}
       </div>

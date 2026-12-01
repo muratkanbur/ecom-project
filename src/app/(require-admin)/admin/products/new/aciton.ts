@@ -1,5 +1,6 @@
 "use server";
 
+import { priceStringToCents } from "@/types/currency";
 import { addProduct } from "@/lib/products";
 import {
   createProductFormSchema,
@@ -107,10 +108,10 @@ export async function createProduct(
     };
   }
 
-  await addProduct({
+  const product = await addProduct({
     name: parsed.data.name,
     description: parsed.data.description,
-    priceCents: parseInt(parsed.data.price),
+    priceCents: priceStringToCents(parsed.data.price),
     currency: parsed.data.currency,
     category: parsed.data.category,
     stock: parseInt(parsed.data.stock),
@@ -118,8 +119,16 @@ export async function createProduct(
     isActive: parsed.data.isActive,
   });
 
+  if (!product) {
+    return {
+      success: false,
+      message: "Product could not be created. Please try again.",
+      values,
+    };
+  }
+
   return {
-    success: false,
-    message: "createProduct is not implemented yet.",
+    success: true,
+    productId: product.id,
   };
 }

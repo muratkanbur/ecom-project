@@ -23,7 +23,7 @@ const initialValues: CreateProductFormValues = {
   name: "",
   description: "",
   price: "",
-  currency: Currency.members.EURO,
+  currency: Currency.members.EUR,
   category: Category.members.OTHER,
   stock: "0",
   isActive: true,
@@ -67,10 +67,17 @@ export function CreateProductForm() {
           </code>
         </p>
         <div className="mt-6 flex gap-3">
-          <Button render={<Link href="/admin/products/new" />}>
+          <Button
+            render={<Link href="/admin/products/new" />}
+            nativeButton={false}
+          >
             Create another product
           </Button>
-          <Button render={<Link href="/admin/products" />} variant="outline">
+          <Button
+            render={<Link href="/admin/products" />}
+            nativeButton={false}
+            variant="outline"
+          >
             View all products
           </Button>
         </div>
@@ -79,12 +86,7 @@ export function CreateProductForm() {
   }
 
   return (
-    <form
-      key={formKey}
-      action={formAction}
-      className="space-y-8"
-      encType="multipart/form-data"
-    >
+    <form key={formKey} action={formAction} className="space-y-8">
       {state && !state.success ? (
         <div
           role="alert"
@@ -291,6 +293,7 @@ export function CreateProductForm() {
         </Button>
         <Button
           render={<Link href="/admin/products" />}
+          nativeButton={false}
           variant="outline"
           disabled={isPending}
         >

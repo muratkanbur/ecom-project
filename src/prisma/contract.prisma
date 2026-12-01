@@ -36,7 +36,7 @@ model Product {
 }
 
 enum Currency {
-  EURO
+  EUR
   GBP
   TRY
 }

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,6 +17,7 @@ import { formatPrice } from "@/types/currency";
 import { formatCategoryLabel } from "@/types/product";
 
 export async function AdminProductsTable() {
+  await connection();
   const products = await getAllProducts();
 
   if (products.length === 0) {
@@ -25,7 +27,10 @@ export async function AdminProductsTable() {
         <p className="mt-1 text-sm text-muted-foreground">
           Create your first product to see it listed here.
         </p>
-        <Button render={<Link href="/admin/products/new" />}>
+        <Button
+          render={<Link href="/admin/products/new" />}
+          nativeButton={false}
+        >
           Create product
         </Button>{" "}
       </div>
@@ -79,6 +84,7 @@ export async function AdminProductsTable() {
                     render={
                       <Link href={`/admin/products/${product.id}/edit`} />
                     }
+                    nativeButton={false}
                     variant="outline"
                     size="sm"
                   >
@@ -86,8 +92,9 @@ export async function AdminProductsTable() {
                   </Button>{" "}
                   <Button
                     render={
-                      <Link href={`/admin/products/${product.id}/Delete`} />
+                      <Link href={`/admin/products/${product.id}/delete`} />
                     }
+                    nativeButton={false}
                     variant="destructive"
                     size="sm"
                   >

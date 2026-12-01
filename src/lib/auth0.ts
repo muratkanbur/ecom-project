@@ -6,7 +6,7 @@ export const auth0 = new Auth0Client();
 // Must match the custom claim set by the Auth0 post-login action: `${namespace}/roles`.
 // This group's working Lesson 37 ecom uses https://pyp-admin/roles.
 // Common mistake: forgetting the "/roles" suffix or using a different namespace than the action.
-const ROLES_CLAIM = "https://pyp-admin/roles";
+const ROLES_CLAIM = "https://ecom-300126/roles";
 
 export enum AppRole {
   USER = "user",

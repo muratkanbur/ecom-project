@@ -1,7 +1,7 @@
 import { Currency } from "@/prisma/enums";
 
 export const EU_CURRENCY_OPTIONS: { value: Currency; label: string }[] = [
-  { value: Currency.members.EURO, label: "Euro (€)" },
+  { value: Currency.members.EUR, label: "Euro (€)" },
   { value: Currency.members.GBP, label: "British pound (£)" },
   { value: Currency.members.TRY, label: "Turkish lira (₺)" },
 ];

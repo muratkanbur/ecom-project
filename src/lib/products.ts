@@ -34,11 +34,14 @@ export async function getStorefrontProducts(
 }
 
 export async function getAllProducts(): Promise<Product[]> {
-  return [];
+  const products = await db.orm.products.all();
+  return products.map(toAppProduct);
 }
 
-export async function getProductById(_id: string): Promise<Product | null> {
-  return null;
+export async function getProductById(id: string): Promise<Product | null> {
+  const product = await db.orm.products.where({ id }).first();
+
+  return product ? toAppProduct(product) : null;
 }
 
 export function parseStorefrontFilters(
@@ -62,11 +65,30 @@ export async function addProduct(
     currency: product.currency,
     category: product.category,
     stock: product.stock,
-    imageUrls: [],
+    imageUrls: product.imageUrls,
     isActive: product.isActive,
     createdAt: now,
     updateAt: now,
   });
 
   return toAppProduct(createdProduct);
+}
+
+export async function updateProduct(
+  id: string,
+  product: Omit<Product, "id" | "createdAt" | "updatedAt">,
+): Promise<Product | null> {
+  await db.orm.products.where({ id }).update({
+    name: product.name,
+    description: product.description,
+    priceCents: product.priceCents,
+    currency: product.currency,
+    category: product.category,
+    stock: product.stock,
+    imageUrls: product.imageUrls,
+    isActive: product.isActive,
+    updateAt: new Date(),
+  });
+
+  return getProductById(id);
 }

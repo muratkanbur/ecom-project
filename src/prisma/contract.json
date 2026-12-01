@@ -46,8 +46,8 @@
             "codecId": "mongo/string@1",
             "members": [
               {
-                "name": "EURO",
-                "value": "EURO"
+                "name": "EUR",
+                "value": "EUR"
               },
               {
                 "name": "GBP",
@@ -314,7 +314,7 @@
                     "currency": {
                       "bsonType": "string",
                       "enum": [
-                        "EURO",
+                        "EUR",
                         "GBP",
                         "TRY"
                       ]
@@ -490,7 +490,7 @@
             "Currency": {
               "kind": "valueSet",
               "values": [
-                "EURO",
+                "EUR",
                 "GBP",
                 "TRY"
               ]
@@ -501,7 +501,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "6f0f0f4f0b68928f5c429030f001c89a6a14fa68755b31d53ea1db24a3ee163c"
+    "storageHash": "e03ad24f2780972b85484d01fff51e2e12144fa1e4d53fe9b4996606a4c489c3"
   },
   "capabilities": {},
   "extensions": {},
