@@ -8,6 +8,7 @@ import {
 } from "@/lib/validation";
 import { Category, Currency } from "@/prisma/enums";
 import { put } from "@vercel/blob";
+import { requireAdmin } from "@/lib/auth0";
 
 export type CreateProductFormValues = {
   name: string;
@@ -59,6 +60,7 @@ export async function createProduct(
   _prevState: CreateProductState | null,
   formData: FormData,
 ): Promise<CreateProductState> {
+  await requireAdmin();
   const values = parseFormValues(formData);
 
   const parsed = createProductFormSchema.safeParse(values);

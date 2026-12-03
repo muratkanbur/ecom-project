@@ -148,7 +148,7 @@
                   "kind": "scalar"
                 }
               },
-              "updateAt": {
+              "updatedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "mongo/date@1",
@@ -190,8 +190,8 @@
                 "stock": {
                   "field": "stock"
                 },
-                "updateAt": {
-                  "field": "updateAt"
+                "updatedAt": {
+                  "field": "updatedAt"
                 }
               }
             }
@@ -243,7 +243,7 @@
                   "kind": "scalar"
                 }
               },
-              "updateAt": {
+              "updatedAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "mongo/date@1",
@@ -273,8 +273,8 @@
                 "lastName": {
                   "field": "lastName"
                 },
-                "updateAt": {
-                  "field": "updateAt"
+                "updatedAt": {
+                  "field": "updatedAt"
                 }
               }
             }
@@ -340,7 +340,7 @@
                     "stock": {
                       "bsonType": "int"
                     },
-                    "updateAt": {
+                    "updatedAt": {
                       "bsonType": "date"
                     }
                   },
@@ -355,7 +355,7 @@
                     "name",
                     "priceCents",
                     "stock",
-                    "updateAt"
+                    "updatedAt"
                   ]
                 },
                 "kind": "mongo-validator",
@@ -422,7 +422,7 @@
                     "lastName": {
                       "bsonType": "string"
                     },
-                    "updateAt": {
+                    "updatedAt": {
                       "bsonType": "date"
                     }
                   },
@@ -433,7 +433,7 @@
                     "email",
                     "firstName",
                     "lastName",
-                    "updateAt"
+                    "updatedAt"
                   ]
                 },
                 "kind": "mongo-validator",
@@ -501,7 +501,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "e03ad24f2780972b85484d01fff51e2e12144fa1e4d53fe9b4996606a4c489c3"
+    "storageHash": "63942c3a26536fd9a7866baaaadcfa310e38ac483e1e95a42e9de93e128bf28f"
   },
   "capabilities": {},
   "extensions": {},

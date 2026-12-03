@@ -17,7 +17,7 @@ import {
   CreateProductFieldErrors,
   CreateProductFormValues,
   CreateProductState,
-} from "./aciton";
+} from "./action";
 
 const initialValues: CreateProductFormValues = {
   name: "",

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e03ad24f2780972b85484d01fff51e2e12144fa1e4d53fe9b4996606a4c489c3'>;
+  StorageHashBase<'63942c3a26536fd9a7866baaaadcfa310e38ac483e1e95a42e9de93e128bf28f'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
@@ -87,7 +87,7 @@ export namespace Models {
     name: FieldOutputTypes['__unbound__']['Product']['name'];
     priceCents: FieldOutputTypes['__unbound__']['Product']['priceCents'];
     stock: FieldOutputTypes['__unbound__']['Product']['stock'];
-    updateAt: FieldOutputTypes['__unbound__']['Product']['updateAt'];
+    updatedAt: FieldOutputTypes['__unbound__']['Product']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
   export type unbound_User = {
@@ -97,7 +97,7 @@ export namespace Models {
     firstName: FieldOutputTypes['__unbound__']['User']['firstName'];
     id: FieldOutputTypes['__unbound__']['User']['id'];
     lastName: FieldOutputTypes['__unbound__']['User']['lastName'];
-    updateAt: FieldOutputTypes['__unbound__']['User']['updateAt'];
+    updatedAt: FieldOutputTypes['__unbound__']['User']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
 }
@@ -151,7 +151,7 @@ type ContractBase = Omit<
                     readonly name: { readonly bsonType: 'string' };
                     readonly priceCents: { readonly bsonType: 'int' };
                     readonly stock: { readonly bsonType: 'int' };
-                    readonly updateAt: { readonly bsonType: 'date' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
                   };
                   readonly required: readonly [
                     '_id',
@@ -164,7 +164,7 @@ type ContractBase = Omit<
                     'name',
                     'priceCents',
                     'stock',
-                    'updateAt',
+                    'updatedAt',
                   ];
                 };
                 readonly kind: 'mongo-validator';
@@ -203,7 +203,7 @@ type ContractBase = Omit<
                     readonly email: { readonly bsonType: 'string' };
                     readonly firstName: { readonly bsonType: 'string' };
                     readonly lastName: { readonly bsonType: 'string' };
-                    readonly updateAt: { readonly bsonType: 'date' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
                   };
                   readonly required: readonly [
                     '_id',
@@ -212,7 +212,7 @@ type ContractBase = Omit<
                     'email',
                     'firstName',
                     'lastName',
-                    'updateAt',
+                    'updatedAt',
                   ];
                 };
                 readonly kind: 'mongo-validator';
@@ -306,7 +306,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
               };
-              readonly updateAt: {
+              readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
               };
@@ -325,7 +325,7 @@ type ContractBase = Omit<
                 readonly name: { readonly field: 'name' };
                 readonly priceCents: { readonly field: 'priceCents' };
                 readonly stock: { readonly field: 'stock' };
-                readonly updateAt: { readonly field: 'updateAt' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
               };
             };
           };
@@ -361,7 +361,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
-              readonly updateAt: {
+              readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
               };
@@ -376,7 +376,7 @@ type ContractBase = Omit<
                 readonly firstName: { readonly field: 'firstName' };
                 readonly id: { readonly field: '_id' };
                 readonly lastName: { readonly field: 'lastName' };
-                readonly updateAt: { readonly field: 'updateAt' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
               };
             };
           };

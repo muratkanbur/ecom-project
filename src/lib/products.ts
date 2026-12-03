@@ -18,7 +18,7 @@ export function toAppProduct(product: DbProduct): Product {
     imageUrls: [...product.imageUrls],
     isActive: product.isActive,
     createdAt: product.createdAt,
-    updatedAt: product.updateAt,
+    updatedAt: product.updatedAt,
   };
 }
 
@@ -68,7 +68,7 @@ export async function addProduct(
     imageUrls: product.imageUrls,
     isActive: product.isActive,
     createdAt: now,
-    updateAt: now,
+    updatedAt: now,
   });
 
   return toAppProduct(createdProduct);
@@ -87,7 +87,7 @@ export async function updateProduct(
     stock: product.stock,
     imageUrls: product.imageUrls,
     isActive: product.isActive,
-    updateAt: new Date(),
+    updatedAt: new Date(),
   });
 
   return getProductById(id);

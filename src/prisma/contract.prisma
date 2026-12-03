@@ -7,7 +7,7 @@ model User {
   address   Address
 
   createdAt DateTime
-  updateAt  DateTime
+  updatedAt DateTime
 
   @@map("users")
 }
@@ -30,7 +30,7 @@ model Product {
   imageUrls   String[]
   isActive    Boolean
   createdAt   DateTime
-  updateAt    DateTime
+  updatedAt   DateTime
 
   @@map("products")
 }

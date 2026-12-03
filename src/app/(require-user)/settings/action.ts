@@ -37,6 +37,18 @@ export async function saveAddress(formData: FormData): Promise<void> {
     redirect("/settings?error=invalid");
   }
 
-  await saveUserAddress(user.sub, address);
+  let saveFailed = false;
+
+  try {
+    await saveUserAddress(user.sub, address);
+  } catch (error) {
+    console.error("Failed to save address through the Management API:", error);
+    saveFailed = true;
+  }
+
+  if (saveFailed) {
+    redirect("/settings?error=save_failed");
+  }
+
   redirect("/settings");
 }

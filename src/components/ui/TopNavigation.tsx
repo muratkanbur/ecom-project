@@ -72,12 +72,3 @@ export async function TopNavigation() {
     </NavigationMenu>
   );
 }
-
-/**
- *
- *
- *
- * https://
- * dev-jm5m0z3xkqxztipx.us.auth0.com
- * /u/login?state=hKFo2SBCREtIM0p4ZEhKWi1kRUhyUnBPZVZjRTJnTkl1eExSYaFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIG1CMDBBbVBoSEdZcDVKWHVGYWZybl9Iel9NUDN0NDB1o2NpZNkgYlZmRENLeENGcnhWRWw3QkVsclZ5UWdJUUEzVHRISXQ
- */
