@@ -2,7 +2,7 @@ import { parseStorefrontFiltersFromSearchParams } from "@/lib/validation";
 import { FieldOutputTypes } from "@/prisma/contract";
 import { db } from "@/prisma/db";
 import { Category } from "@/prisma/enums";
-import { Product, type ProductSort } from "@/types/product";
+import { Product, ProductSort } from "@/types/product";
 
 type DbProduct = FieldOutputTypes["__unbound__"]["Product"];
 
@@ -28,9 +28,28 @@ export type GetStorefrontProductsFilters = {
 };
 
 export async function getStorefrontProducts(
-  _filters: GetStorefrontProductsFilters = {},
+  filters: GetStorefrontProductsFilters = {},
 ): Promise<Product[]> {
-  return [];
+  const { category = "all", sort = ProductSort.NAME_ASC } = filters;
+
+  const rows = await db.orm.products.all();
+  const products = rows
+    .map(toAppProduct)
+    .filter((product) => product.isActive)
+    .filter((product) => category === "all" || product.category === category);
+
+  return products.sort((a, b) => {
+    switch (sort) {
+      case ProductSort.NAME_DESC:
+        return b.name.localeCompare(a.name);
+      case ProductSort.PRICE_ASC:
+        return a.priceCents - b.priceCents;
+      case ProductSort.PRICE_DESC:
+        return b.priceCents - a.priceCents;
+      default:
+        return a.name.localeCompare(b.name);
+    }
+  });
 }
 
 export async function getAllProducts(): Promise<Product[]> {

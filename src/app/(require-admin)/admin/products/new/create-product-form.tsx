@@ -1,6 +1,13 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { X } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -8,7 +15,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import { ACCEPTED_IMAGE_ACCEPT_ATTR, MAX_IMAGE_MB } from "@/lib/product-images";
+import {
+  ACCEPTED_IMAGE_ACCEPT_ATTR,
+  MAX_IMAGE_BYTES,
+  MAX_IMAGE_MB,
+} from "@/lib/product-images";
 import { Category, Currency } from "@/prisma/enums";
 import { EU_CURRENCY_OPTIONS } from "@/types/currency";
 import { PRODUCT_CATEGORY_OPTIONS } from "@/types/product";
@@ -37,10 +48,72 @@ function fieldError(
 }
 
 export function CreateProductForm() {
+  const [formInstance, setFormInstance] = useState(0);
+
+  return (
+    <CreateProductFormInner
+      key={formInstance}
+      onCreateAnother={() => setFormInstance((n) => n + 1)}
+    />
+  );
+}
+
+function CreateProductFormInner({
+  onCreateAnother,
+}: {
+  onCreateAnother: () => void;
+}) {
+  const [selectedImages, setSelectedImages] = useState<File[]>([]);
+  const imagesInputRef = useRef<HTMLInputElement>(null);
+  const [imagePreviews, setImagePreviews] = useState<
+    { file: File; url: string }[]
+  >([]);
   const [state, formAction, isPending] = useActionState<
     CreateProductState | null,
     FormData
   >(createProduct, null);
+
+  function syncInputFiles(files: File[]) {
+    const dt = new DataTransfer();
+    files.forEach((file) => dt.items.add(file));
+    if (imagesInputRef.current) {
+      imagesInputRef.current.files = dt.files;
+    }
+    setSelectedImages(files);
+  }
+
+  function removeImage(index: number) {
+    syncInputFiles(selectedImages.filter((_, fileIndex) => fileIndex !== index));
+  }
+
+  useEffect(() => {
+    const previews = selectedImages.map((file) => ({
+      file,
+      url: URL.createObjectURL(file),
+    }));
+
+    const updateTimeout = window.setTimeout(
+      () => setImagePreviews(previews),
+      0,
+    );
+
+    return () => {
+      window.clearTimeout(updateTimeout);
+      previews.forEach(({ url }) => URL.revokeObjectURL(url));
+    };
+  }, [selectedImages]);
+
+  useEffect(() => {
+    if (!state || state.success) {
+      return;
+    }
+
+    const restoreTimeout = window.setTimeout(
+      () => syncInputFiles(selectedImages),
+      0,
+    );
+    return () => window.clearTimeout(restoreTimeout);
+  }, [state, selectedImages]);
 
   const values =
     state && !state.success ? (state.values ?? initialValues) : initialValues;
@@ -67,10 +140,7 @@ export function CreateProductForm() {
           </code>
         </p>
         <div className="mt-6 flex gap-3">
-          <Button
-            render={<Link href="/admin/products/new" />}
-            nativeButton={false}
-          >
+          <Button type="button" onClick={onCreateAnother}>
             Create another product
           </Button>
           <Button
@@ -260,9 +330,106 @@ export function CreateProductForm() {
             accept={ACCEPTED_IMAGE_ACCEPT_ATTR}
             multiple
             required
+            ref={imagesInputRef}
             aria-invalid={Boolean(fieldError(fieldErrors, "images"))}
+            onChange={(event) => {
+              const newlySelected = Array.from(event.target.files ?? []);
+              const combined = [...selectedImages];
+
+              newlySelected.forEach((file) => {
+                const isDuplicate = combined.some(
+                  (selected) =>
+                    selected.name === file.name &&
+                    selected.size === file.size &&
+                    selected.lastModified === file.lastModified,
+                );
+                if (!isDuplicate) {
+                  combined.push(file);
+                }
+              });
+
+              syncInputFiles(combined);
+            }}
           />
         </FormField>
+        {selectedImages.length > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm">
+                {selectedImages.length}{" "}
+                {selectedImages.length === 1 ? "image" : "images"} selected ·{" "}
+                {(
+                  selectedImages.reduce((total, file) => total + file.size, 0) /
+                  (1024 * 1024)
+                ).toFixed(1)}{" "}
+                MB
+              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-xs text-muted-foreground">
+                  First image is the cover
+                </p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={isPending}
+                  onClick={() => syncInputFiles([])}
+                >
+                  Clear all
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+              {imagePreviews.map(({ file, url }, index) => {
+                const isTooLarge = file.size > MAX_IMAGE_BYTES;
+
+                return (
+                  <div
+                    key={`${file.name}-${file.lastModified}-${index}`}
+                    className={cn(
+                      "relative overflow-hidden rounded-lg border border-border",
+                      isTooLarge && "border-destructive",
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt={file.name}
+                      className="h-24 w-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove ${file.name}`}
+                      disabled={isPending}
+                      onClick={() => removeImage(index)}
+                      className="absolute right-1 top-1 rounded-full border border-border bg-background/90 p-1 transition-colors hover:bg-destructive hover:text-white disabled:pointer-events-none disabled:opacity-50"
+                    >
+                      <X aria-hidden="true" className="size-3" />
+                    </button>
+                    {index === 0 && (
+                      <span className="absolute left-1 top-1 rounded bg-muted px-1.5 py-0.5 text-xs">
+                        Cover
+                      </span>
+                    )}
+                    <div className="space-y-0.5 p-2">
+                      <p className="truncate text-xs" title={file.name}>
+                        {file.name}
+                      </p>
+                      <p
+                        className={cn(
+                          "text-xs text-muted-foreground",
+                          isTooLarge && "text-destructive",
+                        )}
+                      >
+                        {(file.size / (1024 * 1024)).toFixed(1)} MB
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="space-y-4">
