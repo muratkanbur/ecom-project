@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  serverExternalPackages: ["@prisma/orm-mongo", "mongodb"],
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -14,5 +20,4 @@ const nextConfig: NextConfig = {
     },
   },
 };
-
 export default nextConfig;
