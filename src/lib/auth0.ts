@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 
 export const auth0 = new Auth0Client();
 
-// Must match the custom claim set by the Auth0 post-login action (see Lesson37/auth0-action.ts): `${namespace}/roles`.
+// Must match the custom claim set by the Auth0 post-login action: `${namespace}/roles`.
+// This group's working Lesson 37 ecom uses https://pyp-admin/roles.
 // Common mistake: forgetting the "/roles" suffix or using a different namespace than the action.
 const ROLES_CLAIM = "https://ecom-300126/roles";
 
@@ -34,7 +35,6 @@ function tryGetRolesClaimFromIdToken(token: unknown): string[] {
       ).toString("utf8"),
     ) as Record<string, unknown>;
     const roles = payload[ROLES_CLAIM];
-
     if (Array.isArray(roles))
       return roles.filter((v): v is string => typeof v === "string");
     return [];
@@ -66,8 +66,7 @@ export function isAdmin(user: Auth0SessionUser | null | undefined): boolean {
 export async function getSessionUser(): Promise<Auth0SessionUser | null> {
   const session = await auth0.getSession();
   const tokenSet = ((session ?? {}) as Record<string, unknown>).tokenSet as
-    | Record<string, unknown>
-    | undefined;
+    Record<string, unknown> | undefined;
 
   const user = (session?.user as Auth0SessionUser | undefined) ?? null;
 
@@ -97,12 +96,8 @@ export async function requireAdmin(): Promise<Auth0SessionUser> {
 
 export async function getAdmin(): Promise<Auth0SessionUser | null> {
   const user = await getSessionUser();
-  if (!user) return null;
-  if (isAdmin(user)) {
-    return user;
-  } else {
-    return null;
-  }
+  if (!user || !isAdmin(user)) return null;
+  return user;
 }
 
 export async function requireUserOr401(): Promise<Auth0SessionUser | Response> {

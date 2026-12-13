@@ -1,27 +1,24 @@
-import { auth0 } from "@/lib/auth0";
+import { Suspense } from "react";
 
-export default async function Home() {
-  const session = await auth0.getSession();
-  const user = session?.user;
+import { ProductCatalog } from "@/components/storefront/product-catalog";
+import { ProductGridSkeleton } from "@/components/storefront/product-grid-skeleton";
 
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      {user && <p>{user.name}</p>}
-      {user ? (
-        <a
-          href="/auth/logout"
-          className="w-full text-center inline-block px-6 py-3 bg-gradient-to-b from-[#2d2d42] to-[#161620] hover:opacity-90 text-white font-medium rounded-full text-[14px] transition-opacity"
-        >
-          Logout
-        </a>
-      ) : (
-        <a
-          href="/auth/login"
-          className="w-full text-center inline-block px-6 py-3 bg-gradient-to-b from-[#2d2d42] to-[#161620] hover:opacity-90 text-white font-medium rounded-full text-[14px] transition-opacity"
-        >
-          Login
-        </a>
-      )}
-    </div>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+      <h1 className="mb-6 text-2xl font-semibold">Products</h1>
+      <Suspense fallback={<ProductGridSkeleton />}>
+        <Catalog searchParams={searchParams} />
+      </Suspense>
+    </main>
   );
+}
+
+async function Catalog({
+  searchParams,
+}: {
+  searchParams: PageProps<"/">["searchParams"];
+}) {
+  const params = await searchParams;
+  return <ProductCatalog searchParams={params} />;
 }
