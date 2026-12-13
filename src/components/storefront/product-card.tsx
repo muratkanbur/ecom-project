@@ -12,7 +12,7 @@ import {
 import type { Category, Currency } from "@/prisma/enums";
 import { formatPrice } from "@/types/currency";
 import { formatCategoryLabel } from "@/types/product";
-import { CheckoutButton } from "./checkout-button";
+import { AddToCartButton } from "./add-to-cart-button";
 
 type ProductCardProps = {
   id: string;
@@ -63,7 +63,7 @@ export function ProductCard({
       </CardHeader>
       <CardFooter className="justify-between gap-3 border-t border-border pt-4">
         <p className="text-lg font-semibold text-foreground">{priceLabel}</p>
-        <CheckoutButton productId={id} quantity={1} />{" "}
+        <AddToCartButton productId={id} />{" "}
       </CardFooter>
     </Card>
   );

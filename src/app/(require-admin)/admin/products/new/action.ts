@@ -144,6 +144,7 @@ export async function createProduct(
     name: parsed.data.name,
     description: parsed.data.description,
     priceCents,
+    stripeProductId: stripeIds.productId,
     stripePriceId: stripeIds.priceId,
     currency: parsed.data.currency,
     category: parsed.data.category,

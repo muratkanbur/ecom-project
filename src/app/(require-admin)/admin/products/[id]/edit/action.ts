@@ -115,6 +115,7 @@ export async function editProduct(
   const nextImageUrls = [...keptImageUrls, ...uploadedImageUrls];
 
   const stripeResult = await syncStripeProduct({
+    stripeProductId: product.stripeProductId,
     currentPriceId: product.stripePriceId,
     name: parsed.data.name,
     description: parsed.data.description,

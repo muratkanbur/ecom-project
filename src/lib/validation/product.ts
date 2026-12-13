@@ -50,11 +50,6 @@ export const createProductDataSchema = createProductFormSchema.transform(
 
 export type CreateProductData = z.infer<typeof createProductDataSchema>;
 
-export const createCheckoutSessionData = z.object({
-  productId: z.string().regex(/^[a-f\d]{24}$/i, "Invalid product id"),
-  quantity: z.coerce.number().int().min(1).max(10),
-});
-
 // Image uploads come from <input type="file"> as File objects in FormData — not strings.
 // productImageFileSchema checks one file; createProductImagesSchema wraps it in an array
 // and requires at least one image before we upload to Vercel Blob in the server action.

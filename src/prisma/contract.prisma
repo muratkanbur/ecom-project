@@ -20,18 +20,19 @@ type Address {
 }
 
 model Product {
-  id            ObjectId @id @map("_id")
-  name          String
-  description   String
-  priceCents    Int
-  currency      Currency
-  stripePriceId String
-  category      Category
-  stock         Int
-  imageUrls     String[]
-  isActive      Boolean
-  createdAt     DateTime
-  updatedAt     DateTime
+  id              ObjectId @id @map("_id")
+  name            String
+  description     String
+  priceCents      Int
+  currency        Currency
+  stripeProductId String
+  stripePriceId   String
+  category        Category
+  stock           Int
+  imageUrls       String[]
+  isActive        Boolean
+  createdAt       DateTime
+  updatedAt       DateTime
 
   @@map("products")
 }

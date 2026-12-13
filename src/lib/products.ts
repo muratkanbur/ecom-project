@@ -12,6 +12,7 @@ export function toAppProduct(product: DbProduct): Product {
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
+    stripeProductId: product.stripeProductId,
     stripePriceId: product.stripePriceId,
     currency: product.currency,
     category: product.category,
@@ -82,6 +83,7 @@ export async function addProduct(
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
+    stripeProductId: product.stripeProductId,
     stripePriceId: product.stripePriceId,
     currency: product.currency,
     category: product.category,
@@ -97,9 +99,10 @@ export async function addProduct(
 
 export async function updateProduct(
   id: string,
-  product: Omit<Product, "id" | "stripePriceId" | "createdAt" | "updatedAt"> & {
-    stripePriceId?: string;
-  },
+  product: Omit<
+    Product,
+    "id" | "stripeProductId" | "stripePriceId" | "createdAt" | "updatedAt"
+  > & { stripePriceId?: string },
 ): Promise<Product | null> {
   await db.orm.products.where({ id }).update({
     name: product.name,

@@ -41,6 +41,7 @@ export async function archiveStripeProduct(productId: string): Promise<void> {
 }
 
 export async function syncStripeProduct(input: {
+  stripeProductId: string;
   currentPriceId: string;
   name: string;
   description: string;
@@ -50,10 +51,6 @@ export async function syncStripeProduct(input: {
   unitAmount: number;
 }): Promise<{ priceId: string }> {
   const currentPrice = await stripe.prices.retrieve(input.currentPriceId);
-  const productId =
-    typeof currentPrice.product === "string"
-      ? currentPrice.product
-      : currentPrice.product.id;
 
   const currency = input.currency.toLowerCase();
   const priceChanged =
@@ -63,14 +60,14 @@ export async function syncStripeProduct(input: {
   let priceId = currentPrice.id;
   if (priceChanged) {
     const newPrice = await stripe.prices.create({
-      product: productId,
+      product: input.stripeProductId,
       currency,
       unit_amount: input.unitAmount,
     });
     priceId = newPrice.id;
   }
 
-  await stripe.products.update(productId, {
+  await stripe.products.update(input.stripeProductId, {
     name: input.name,
     description: input.description,
     images: input.imageUrls.slice(0, 8),
@@ -85,12 +82,14 @@ export async function syncStripeProduct(input: {
   return { priceId };
 }
 
-export async function archiveStripeProductByPriceId(
+export async function archiveStripeProductAndPrice(
+  productId: string,
   priceId: string,
 ): Promise<void> {
-  const price = await stripe.prices.retrieve(priceId);
-  const productId =
-    typeof price.product === "string" ? price.product : price.product.id;
-
-  await stripe.products.update(productId, { active: false });
+  // A product's default price cannot be archived, so unset it first.
+  await stripe.products.update(productId, {
+    default_price: "",
+    active: false,
+  });
+  await stripe.prices.update(priceId, { active: false });
 }

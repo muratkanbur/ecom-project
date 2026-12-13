@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'777a4ee11ab871f85abec53cee9bf2c927bb2152e7058b1e2159ab03747ab517'>;
+  StorageHashBase<'ef244cd96e68c4bf59b9b9cdafeba03ec2adf3b8b9b9f20716098a5da3622dc7'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'251b3ce23f6c9f561892e7c1af9d2cc941a13d64ba1aa7226b90036b09568cc3'>;
@@ -88,6 +88,7 @@ export namespace Models {
     priceCents: FieldOutputTypes['__unbound__']['Product']['priceCents'];
     stock: FieldOutputTypes['__unbound__']['Product']['stock'];
     stripePriceId: FieldOutputTypes['__unbound__']['Product']['stripePriceId'];
+    stripeProductId: FieldOutputTypes['__unbound__']['Product']['stripeProductId'];
     updatedAt: FieldOutputTypes['__unbound__']['Product']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -153,6 +154,7 @@ type ContractBase = Omit<
                     readonly priceCents: { readonly bsonType: 'int' };
                     readonly stock: { readonly bsonType: 'int' };
                     readonly stripePriceId: { readonly bsonType: 'string' };
+                    readonly stripeProductId: { readonly bsonType: 'string' };
                     readonly updatedAt: { readonly bsonType: 'date' };
                   };
                   readonly required: readonly [
@@ -167,6 +169,7 @@ type ContractBase = Omit<
                     'priceCents',
                     'stock',
                     'stripePriceId',
+                    'stripeProductId',
                     'updatedAt',
                   ];
                 };
@@ -313,6 +316,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
+              readonly stripeProductId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
@@ -333,6 +340,7 @@ type ContractBase = Omit<
                 readonly priceCents: { readonly field: 'priceCents' };
                 readonly stock: { readonly field: 'stock' };
                 readonly stripePriceId: { readonly field: 'stripePriceId' };
+                readonly stripeProductId: { readonly field: 'stripeProductId' };
                 readonly updatedAt: { readonly field: 'updatedAt' };
               };
             };
