@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
@@ -11,6 +12,7 @@ import {
 import type { Category, Currency } from "@/prisma/enums";
 import { formatPrice } from "@/types/currency";
 import { formatCategoryLabel } from "@/types/product";
+import { CheckoutButton } from "./checkout-button";
 
 type ProductCardProps = {
   id: string;
@@ -23,6 +25,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({
+  id,
   name,
   description,
   priceCents,
@@ -58,8 +61,9 @@ export function ProductCard({
           {description}
         </CardDescription>
       </CardHeader>
-      <CardFooter className="border-t border-border pt-4">
+      <CardFooter className="justify-between gap-3 border-t border-border pt-4">
         <p className="text-lg font-semibold text-foreground">{priceLabel}</p>
+        <CheckoutButton productId={id} quantity={1} />{" "}
       </CardFooter>
     </Card>
   );

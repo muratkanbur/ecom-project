@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProductById } from "@/lib/products";
 
 import { EditProductForm } from "./edit-form";
+import { connection } from "next/server";
 
 type EditProductPageProps = {
   params: Promise<{ id: string }>;
@@ -11,6 +12,7 @@ type EditProductPageProps = {
 export default async function EditProductPage({
   params,
 }: EditProductPageProps) {
+  await connection();
   const { id } = await params;
   const product = await getProductById(id);
 

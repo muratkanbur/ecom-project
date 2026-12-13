@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getProductById } from "@/lib/products";
 
 import { DeleteProductForm } from "./delete-product-form";
+import { connection } from "next/server";
 
 type DeleteProductPageProps = {
   params: Promise<{ id: string }>;
@@ -12,6 +13,7 @@ type DeleteProductPageProps = {
 export default async function DeleteProductPage({
   params,
 }: DeleteProductPageProps) {
+  await connection();
   const { id } = await params;
   const product = await getProductById(id);
 

@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth0";
 import { getProductById } from "@/lib/products";
 import { db } from "@/prisma/db";
+import { archiveStripeProductByPriceId } from "@/lib/stripe";
 
 export type DeleteProductState =
   { status: "deleted"; message: string } | { status: "error"; message: string };
@@ -34,6 +35,15 @@ export async function deleteProduct(
   }
 
   revalidatePath("/admin/products");
+
+  if (product.stripePriceId) {
+    await archiveStripeProductByPriceId(product.stripePriceId).catch((error) =>
+      console.error(
+        "Product deleted, but Stripe product could not be archived:",
+        error,
+      ),
+    );
+  }
 
   if (product.imageUrls.length > 0) {
     try {

@@ -7,8 +7,13 @@ import {
   createProductImagesSchema,
 } from "@/lib/validation";
 import { Category, Currency } from "@/prisma/enums";
-import { put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
 import { requireAdmin } from "@/lib/auth0";
+
+import {
+  archiveStripeProduct,
+  createStripeProductWithPrice,
+} from "@/lib/stripe";
 
 export type CreateProductFormValues = {
   name: string;
@@ -110,18 +115,53 @@ export async function createProduct(
     };
   }
 
+  const priceCents = priceStringToCents(parsed.data.price);
+
+  const stripeIds = await createStripeProductWithPrice({
+    name: parsed.data.name,
+    description: parsed.data.description,
+    imageUrls,
+    active: parsed.data.isActive,
+    currency: parsed.data.currency,
+    unitAmount: priceCents,
+  }).catch((error) => {
+    console.error("Stripe product creation failed:", error);
+    return null;
+  });
+
+  if (!stripeIds) {
+    await del(imageUrls).catch((cleanupError) =>
+      console.error("Could not clean up uploaded images:", cleanupError),
+    );
+    return {
+      success: false,
+      message: "Product could not be created in Stripe. Please try again.",
+      values,
+    };
+  }
+
   const product = await addProduct({
     name: parsed.data.name,
     description: parsed.data.description,
-    priceCents: priceStringToCents(parsed.data.price),
+    priceCents,
+    stripePriceId: stripeIds.priceId,
     currency: parsed.data.currency,
     category: parsed.data.category,
-    stock: parseInt(parsed.data.stock),
-    imageUrls: imageUrls,
+    stock: parseInt(parsed.data.stock, 10),
+    imageUrls,
     isActive: parsed.data.isActive,
+  }).catch((error) => {
+    console.error("Saving product to the database failed:", error);
+    return null;
   });
 
   if (!product) {
+    await archiveStripeProduct(stripeIds.productId).catch((cleanupError) =>
+      console.error("Could not archive Stripe product:", cleanupError),
+    );
+    await del(imageUrls).catch((cleanupError) =>
+      console.error("Could not clean up uploaded images:", cleanupError),
+    );
     return {
       success: false,
       message: "Product could not be created. Please try again.",

@@ -35,11 +35,7 @@ export function EditProductForm({ product }: { product: Product }) {
     state && !state.success ? state.fieldErrors?.[field] : undefined;
 
   return (
-    <form
-      action={formAction}
-      encType="multipart/form-data"
-      className="max-w-3xl space-y-6"
-    >
+    <form action={formAction} className="max-w-3xl space-y-6">
       {state && !state.success && (
         <p
           role="alert"

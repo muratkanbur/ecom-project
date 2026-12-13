@@ -49,6 +49,7 @@ export type Product = {
   name: string;
   description: string;
   priceCents: number;
+  stripePriceId: string;
   currency: Currency;
   category: Category;
   stock: number;

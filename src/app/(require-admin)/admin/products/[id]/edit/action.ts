@@ -9,6 +9,7 @@ import { createProductFormSchema } from "@/lib/validation";
 import { productImageFileSchema } from "@/lib/validation/product";
 import { priceStringToCents } from "@/types/currency";
 import { Category, Currency } from "@/prisma/enums";
+import { syncStripeProduct } from "@/lib/stripe";
 
 export type EditProductState =
   | { success: true; message: string }
@@ -110,16 +111,45 @@ export async function editProduct(
     (url) => !keptImageUrls.includes(url),
   );
 
+  const priceCents = priceStringToCents(parsed.data.price);
+  const nextImageUrls = [...keptImageUrls, ...uploadedImageUrls];
+
+  const stripeResult = await syncStripeProduct({
+    currentPriceId: product.stripePriceId,
+    name: parsed.data.name,
+    description: parsed.data.description,
+    imageUrls: nextImageUrls,
+    active: parsed.data.isActive,
+    currency: parsed.data.currency,
+    unitAmount: priceCents,
+  }).catch((error) => {
+    console.error("Stripe product update failed:", error);
+    return null;
+  });
+
+  if (!stripeResult) {
+    if (uploadedImageUrls.length > 0) {
+      await del(uploadedImageUrls).catch((cleanupError) =>
+        console.error("Could not clean up uploaded images:", cleanupError),
+      );
+    }
+    return {
+      success: false,
+      message: "Product could not be updated in Stripe. Please try again.",
+    };
+  }
+
   let updatedProduct;
   try {
     updatedProduct = await updateProduct(productId, {
       name: parsed.data.name,
       description: parsed.data.description,
-      priceCents: priceStringToCents(parsed.data.price),
+      priceCents,
+      stripePriceId: stripeResult.priceId,
       currency: parsed.data.currency,
       category: parsed.data.category,
       stock: Number(parsed.data.stock),
-      imageUrls: [...keptImageUrls, ...uploadedImageUrls],
+      imageUrls: nextImageUrls,
       isActive: parsed.data.isActive,
     });
   } catch (error) {

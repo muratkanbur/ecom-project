@@ -7,8 +7,10 @@ type ProductGridProps = {
   category: Category | "all";
   sort: ProductSort;
 };
+import { connection } from "next/server";
 
 export async function ProductGrid({ category, sort }: ProductGridProps) {
+  await connection();
   const products = await getStorefrontProducts({
     category: category === "all" ? "all" : category,
     sort,
